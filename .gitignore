@@ -73,3 +73,9 @@ next-env.d.ts
 *.tsbuildinfo
 _
 .notes
+
+# pnpm content-addressable store
+.pnpm-store/
+
+# ChunkHound local index
+.chunkhound/

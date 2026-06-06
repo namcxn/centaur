@@ -1,6 +1,6 @@
 import type { AnyBlock, AnyChunk } from '@slack/types'
 import type { WebClient } from '@slack/web-api'
-import { ulid } from '@std/ulid'
+import { ulid } from 'ulid'
 import { slackReplyLimits } from '../constants'
 import { logWarn } from '../logging'
 import {

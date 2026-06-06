@@ -42,3 +42,15 @@ sandbox:
 # production sandbox topology.
 toolServer:
   enabled: true
+
+networkPolicy:
+  # Colima's k3s API server listens on a dynamic high port (not 6443). The
+  # kubernetes.default ClusterIP (:443) is DNAT'd to this port, and the
+  # enforcing CNI matches egress post-DNAT, so the API can only manage
+  # sandboxes if this matches the real endpoint port. Find it with:
+  #   kubectl get endpointslices -n default \
+  #     -l kubernetes.io/service-name=kubernetes \
+  #     -o jsonpath='{.items[*].endpoints[*].targetRef}{.items[*].ports[*].port}'
+  # NOTE: Colima can reassign this port when k3s restarts; re-check after
+  # `colima stop`/`start`.
+  apiServerPort: 53016

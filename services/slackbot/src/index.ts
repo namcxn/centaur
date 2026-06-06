@@ -1,5 +1,5 @@
 import { Hono, type Context, type MiddlewareHandler } from 'hono'
-import { ulid } from '@std/ulid'
+import { ulid } from 'ulid'
 import { showRoutes } from 'hono/dev'
 import { timeout } from 'hono/timeout'
 import { requestId } from 'hono/request-id'
